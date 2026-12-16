@@ -39,8 +39,13 @@ Reference contact is [Juan Felipe Riaño](mailto:jr2009@georgetown.edu).
 
 # Technical Qualifications
 
--   SAS Studio Certified Associate
--   Proficient in advanced STATA, NumPy, Pandas, Sckitlearn & R studio
+-   **Certifications:** SAS Certified Associate (SAS Studio)
+-   **Languages:** Python, R, Stata, SQL, SAS
+-   **Python:** pandas, Polars, NumPy, scikit-learn, statsmodels, PyTorch, TensorFlow/Keras, Plotly, pytest
+-   **R:** tidyverse/ggplot2, fixest, sf, spdep, spatstat (spatial statistics)
+-   **Econometrics (Stata):** reghdfe, panel and fixed-effects models, event studies, difference-in-differences
+-   **Big Data & Cloud:** PySpark/Spark SQL, AWS (EC2, S3, Spark clusters)
+-   **Tools:** Git/GitHub (with GitHub Actions), Docker, Quarto, Streamlit, Linux
 
 # Favourite Reads & Studies
 
