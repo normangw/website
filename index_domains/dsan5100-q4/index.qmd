@@ -1,0 +1,170 @@
+---
+title: "Do US data engineers really earn more than their European peers?"
+subtitle: "In the Stack Overflow 2024 Developer Survey, US data engineers report about $154k a year, versus $112k in the UK, $93k in Germany and $59k in France. After adjusting for local prices, the gaps shrink."
+pagetitle: "Do US data engineers really earn more than their European peers?"
+author: "Norman Wang"
+format:
+  html:
+    theme: yeti
+    toc: false
+    code-fold: false
+    bibliography: []
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(tidyverse)
+library(plotly)
+library(rstatix)
+
+dd <- "_data/"
+rd <- function(f) read_csv(paste0(dd, f), skip = 4, show_col_types = FALSE, name_repair = "minimal")
+
+so  <- read_csv(paste0(dd, "so_developers_2024.csv"), show_col_types = FALSE)
+ppp <- rd("wb_ppp.csv")
+fx  <- rd("wb_fcrf.csv")
+oe  <- read_csv(paste0(dd, "oecd_tax.csv"), show_col_types = FALSE)
+
+cc <- c("United States" = "USA", "United Kingdom" = "GBR", "Germany" = "DEU", "France" = "FRA")
+yr <- "2024"
+
+adj <- tibble(country = names(cc), code = unname(cc),
+              ppp = ppp[[yr]][match(cc, ppp$`Country Code`)],
+              fx  = fx[[yr]][match(cc, fx$`Country Code`)]) %>%
+  mutate(factor = fx / ppp)   # converts USD salary to "international dollars"
+
+tax <- oe %>% filter(REF_AREA %in% cc, TIME_PERIOD == as.numeric(yr)) %>%
+  transmute(code = REF_AREA, tax_rate = OBS_VALUE)
+
+lv <- c("United States", "United Kingdom", "Germany", "France")
+dat <- so %>%
+  filter(dev_type == "Data engineer", country %in% lv, !is.na(salary_usd)) %>%
+  left_join(adj, by = "country") %>% left_join(tax, by = "code") %>%
+  mutate(raw = salary_usd / 1000, ppp_k = raw * factor,
+         country = factor(country, levels = lv))
+
+summ <- dat %>% group_by(country) %>%
+  summarise(n = n(), mean_raw = mean(raw), se_raw = sd(raw) / sqrt(n),
+            mean_ppp = mean(ppp_k), se_ppp = sd(ppp_k) / sqrt(n),
+            tax_rate = first(tax_rate), .groups = "drop")
+
+# Welch one-sided tests: US > each country, Holm-adjusted across the 3 comparisons
+us <- filter(dat, country == "United States")
+vs <- function(v) {
+  map_dfr(lv[-1], function(o) {
+    x <- filter(dat, country == o); t <- t.test(us[[v]], x[[v]], alternative = "greater")
+    ci <- t.test(us[[v]], x[[v]])$conf.int   # two-sided 95% CI for the gap
+    tibble(country = o, diff = unname(t$estimate[1] - t$estimate[2]), lo = ci[1], hi = ci[2], p = t$p.value)
+  }) %>% mutate(p_holm = p.adjust(p, "holm"))
+}
+t_raw <- vs("raw"); t_ppp <- vs("ppp_k")
+w_raw <- oneway.test(raw ~ country, dat, var.equal = FALSE)
+
+g <- function(df, c, col) df[[col]][df$country == c]
+k  <- function(x) paste0("$", round(x), "k")
+pf <- function(p) ifelse(p < 0.001, "p < 0.001", paste0("p = ", formatC(p, format = "f", digits = 3)))
+```
+
+
+## US data engineers out-earn Europe on paper, but the gap shrinks once prices are counted
+
+```{r hero}
+hero <- summ %>%
+  select(country, n, mean_raw, se_raw, mean_ppp, se_ppp) %>%
+  pivot_longer(c(mean_raw, mean_ppp), names_to = "measure", values_to = "mean") %>%
+  mutate(se = ifelse(measure == "mean_raw", se_raw, se_ppp),
+         measure = recode(measure, mean_raw = "Reported salary (USD)",
+                          mean_ppp = "Adjusted for local prices (PPP)"),
+         measure = factor(measure, levels = c("Reported salary (USD)", "Adjusted for local prices (PPP)")),
+         lo = mean - 1.96 * se, hi = mean + 1.96 * se,
+         tip = sprintf("%s\n%s\nAverage of $%.0fk (95%% CI $%.0fk to $%.0fk)\nn = %d data engineers",
+                       country, measure, mean, lo, hi, n))
+
+p <- ggplot(hero, aes(country, mean, fill = measure, text = tip)) +
+  geom_col(position = position_dodge(0.8), width = 0.7) +
+  geom_errorbar(aes(ymin = lo, ymax = hi), position = position_dodge(0.8), width = 0.2) +
+  scale_fill_manual(values = c("#1f3a5f", "#e08a1e")) +
+  labs(title = "US data engineers report $154k on average; the gap with Europe narrows after PPP",
+       x = "Country of residence", y = "Average annual compensation (thousands of USD)", fill = NULL) +
+  theme_minimal(base_size = 13) + theme(legend.position = "bottom", plot.title = element_text(size = 12))
+
+ggsave("hero_chart.png", p, width = 8, height = 5, dpi = 300, bg = "white")
+ggplotly(p, tooltip = "text") %>% layout(legend = list(orientation = "h", y = -0.25))
+```
+
+*Bars show average annual compensation; whiskers show 95% confidence intervals. Hover for exact numbers. [Download the static chart (PNG)](hero_chart.png).*
+
+## Test results at a glance
+
+**Overall test.** Do the four countries differ in average pay at all? Welch's ANOVA on reported salary gives F = `r round(w_raw$statistic, 1)`, `r pf(w_raw$p.value)`. The table then compares the US with each country.
+
+```{r tests}
+fp <- function(p) ifelse(p < 0.001, "< 0.001", formatC(p, format = "f", digits = 3))
+fg <- function(d, lo, hi) sprintf("+$%.0fk (%.0f to %.0f)", d, lo, hi)
+sig <- function(p) ifelse(p < 0.05, '<span style="background:#d6efd8;padding:2px 6px;border-radius:4px;">&#10004; Yes</span>',
+                                    '<span style="background:#f6d6d6;padding:2px 6px;border-radius:4px;">&#10008; No</span>')
+tab <- tibble(`US compared with` = t_raw$country,
+              `Raw gap, $k (95% CI)` = fg(t_raw$diff, t_raw$lo, t_raw$hi),
+              `Raw adj. p` = fp(t_raw$p_holm), `Raw significant?` = sig(t_raw$p_holm),
+              `PPP gap, $k (95% CI)` = fg(t_ppp$diff, t_ppp$lo, t_ppp$hi),
+              `PPP adj. p` = fp(t_ppp$p_holm), `PPP significant?` = sig(t_ppp$p_holm))
+knitr::kable(tab, escape = FALSE, align = "lrrcrrc")
+```
+
+*Gap = US average minus the other country's average pay, in thousands of USD, with a 95% confidence interval for the gap. "Adj. p" comes from one-sided Welch t-tests (is the US higher?), Holm-adjusted across the three comparisons. "PPP" means pay converted with World Bank price-level factors. Significant means adjusted p < 0.05.*
+
+## Does AI use look different by country?
+
+```{r ai}
+ai <- dat %>% count(country, ai_select) %>% group_by(country) %>%
+  mutate(pct = 100 * n / sum(n),
+         ai_select = factor(ai_select, levels = c("Yes", "No, but I plan to soon", "No, and I don't plan to")),
+         tip = sprintf("%s\n%s, %.0f%% (%d of %d)", country, ai_select, pct, n, sum(n)))
+p2 <- ggplot(ai, aes(country, pct, fill = ai_select, text = tip)) +
+  geom_col(width = 0.7) +
+  scale_fill_manual(values = c("#1f3a5f", "#7fa6c9", "#c9c9c9")) +
+  labs(title = "Share of data engineers using AI tools in their work", x = "Country of residence",
+       y = "Share of respondents (%)", fill = "Uses AI tools?") +
+  theme_minimal(base_size = 13) + theme(legend.position = "bottom", plot.title = element_text(size = 12))
+ggplotly(p2, tooltip = "text") %>% layout(legend = list(orientation = "h", y = -0.3))
+```
+
+*This chart is descriptive only. About `r round(g(ai %>% filter(ai_select=="Yes"), "France", "pct"))`% to `r round(g(ai %>% filter(ai_select=="Yes"), "Germany", "pct"))`% of respondents in each country say they already use AI tools. With only `r min(summ$n)` to `r max(summ$n)` people per country I did not test whether these shares differ, so no difference is claimed.*
+
+## What I found and why it matters
+
+Among survey respondents who work as data engineers, the average reported pay is `r k(g(summ,"United States","mean_raw"))` in the US, versus `r k(g(summ,"United Kingdom","mean_raw"))` in the UK, `r k(g(summ,"Germany","mean_raw"))` in Germany and `r k(g(summ,"France","mean_raw"))` in France, and the table shows each US gap is statistically significant. Prices matter, though. After converting salaries with World Bank price-level (PPP) factors, the US average stays at `r k(g(summ,"United States","mean_ppp"))` while the others rise to `r k(g(summ,"United Kingdom","mean_ppp"))` (UK), `r k(g(summ,"Germany","mean_ppp"))` (Germany) and `r k(g(summ,"France","mean_ppp"))` (France). The US stays significantly ahead of France and Germany, but the UK gap of about `r k(g(t_ppp,"United Kingdom","diff"))` is no longer statistically clear. If you are weighing offers across these countries, the headline salary overstates the US advantage over the UK.
+
+*A note on taxes.* OECD data for `r yr` put the net average tax rate for a single worker on the average wage at about `r round(g(summ,"United States","tax_rate"))`% in the US, `r round(g(summ,"United Kingdom","tax_rate"))`% in the UK, `r round(g(summ,"France","tax_rate"))`% in France and `r round(g(summ,"Germany","tax_rate"))`% in Germany. I did not apply these rates to the salaries above, because tax depends on income level and household situation, so pay after tax is not compared.
+
+## How I know, and what this does *not* tell us
+
+**How I know.** I compared self-reported annual pay of data engineers across the four countries with Welch's ANOVA (F = `r round(w_raw$statistic, 1)`, `r pf(w_raw$p.value)`), then tested "US higher than each country" with one-sided Welch t-tests, adjusting the three p-values with the Holm method. I repeated the tests on salaries converted with World Bank PPP and exchange-rate factors for `r yr`, as `salary × exchange rate ÷ PPP factor`.
+
+**R functions used.** The analysis relies on the following.
+
+- `read_csv()`, `filter()`, `group_by()`, `summarise()` and `left_join()` to load the data, keep data engineers with a salary, and add the PPP and tax figures.
+- `oneway.test(var.equal = FALSE)` for Welch's ANOVA across the four countries.
+- `t.test(alternative = "greater")` for the one-sided US comparisons, and `t.test()` (two-sided) for the 95% confidence intervals of the gaps.
+- `p.adjust(method = "holm")` to adjust the three p-values for multiple comparisons.
+- `ggplot()` with `ggplotly()` for the interactive charts, and `kable()` for the results table.
+
+**What it does not tell us.**
+
+1. **Not a random sample.** Respondents chose to answer the survey and report their own pay, so the results describe these `r sum(summ$n)` respondents (`r paste(summ$n, "in", summ$country, collapse = ", ")`), not all data engineers. Small groups mean wide uncertainty, especially in France, Germany and the UK.
+2. **Differences are not causes.** A higher average in the US does not mean that moving there would raise anyone's pay. Seniority, industry, company size and benefits are not controlled. The PPP adjustment uses country-level price factors applied to individuals, so it is approximate.
+
+## About the data
+
+- **Survey data.** The [Stack Overflow 2024 Developer Survey](https://survey.stackoverflow.co/2024/) is an annual voluntary online survey of developers, published under the Open Database License (ODbL). I use the course extract, which includes country, developer type, education, years of professional coding, remote work, AI tool use, and total annual compensation in US dollars. Compensation outside $10,000 to $500,000 is treated as missing, as likely data-entry errors. I keep only respondents whose role is **data engineer** and who reported a salary.
+- **Price levels (PPP).** These come from the World Bank World Development Indicators, using the *PPP conversion factor, GDP (LCU per international \$)* and *official exchange rate (LCU per US\$, period average)* for `r yr`.
+- **Taxes.** These come from the OECD *Taxing Wages* comparative tax indicators, using the net personal average tax rate for a single person with no children earning 100% of the average wage in `r yr`.
+
+------------------------------------------------------------------------
+
+**Norman Wang** · [LinkedIn](https://www.linkedin.com/in/normanw/)
+
+Data: Stack Overflow 2024 Developer Survey (ODbL). Project for DSAN 5100, Georgetown University M.S. in Data Science & Analytics.

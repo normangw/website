@@ -1,0 +1,25 @@
+<!-- portfolio-home-button -->
+<script>
+(function () {
+  if (window.self !== window.top) return;
+  function add() {
+    var nav = document.querySelector('.navbar .navbar-nav');
+    if (nav) {
+      var li = document.createElement('li');
+      li.className = 'nav-item';
+      li.innerHTML = '<a class="nav-link" href="/"><span class="menu-text">&larr; Portfolio Home</span></a>';
+      nav.insertBefore(li, nav.firstChild);
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = '/';
+    a.textContent = '← Home';
+    a.setAttribute('aria-label', 'Back to portfolio home');
+    a.style.cssText = 'position:fixed;top:14px;left:14px;z-index:10000;padding:6px 14px;' +
+      'border-radius:999px;background:#008cba;color:#fff;font:600 14px/1.4 system-ui,sans-serif;' +
+      'text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
+</script>

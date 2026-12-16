@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-09">
+
+<title>After the merger, which branches close, and where?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-29c402696281865c52d8a0fa05a3905c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="style.css">
+<meta name="citation_title" content="After the merger, which branches close, and where?">
+<meta name="citation_abstract" content="We study which branches close after U.S. bank mergers effective 2011 to 2024, using the FDIC Summary of Deposits.
+Within the counties each merger touches, the bought bank&amp;amp;#039;s branches close within two years more often than the
+buyer's, and the bought bank's closed branches sit nearer the buyer's branches than a random relabelling would
+put them (999 simulations each). The first result is smaller when the two banks of a deal are compared with
+bank size held fixed. The evidence is descriptive, not causal.
+">
+<meta name="citation_author" content="Norman ">
+<meta name="citation_publication_date" content="2026-12-09">
+<meta name="citation_cover_date" content="2026-12-09">
+<meta name="citation_year" content="2026">
+<meta name="citation_online_date" content="2026-12-09">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Concentration and Geographic Proximity in Antitrust Policy: Evidence from Bank Mergers;,citation_author=David Benson;,citation_author=Samuel Blattner;,citation_author=Serafin Grundl;,citation_author=You Suk Kim;,citation_author=Ken Onishi;,citation_publication_date=2024;,citation_cover_date=2024;,citation_year=2024;,citation_issue=3;,citation_doi=10.1257/mic.20220094;,citation_volume=16;,citation_journal_title=American Economic Journal: Microeconomics;">
+<meta name="citation_reference" content="citation_title=Are Credit Markets Still Local? Evidence from Bank Branch Closings;,citation_author=Hoai-Luu Q. Nguyen;,citation_publication_date=2019;,citation_cover_date=2019;,citation_year=2019;,citation_issue=1;,citation_doi=10.1257/app.20170543;,citation_volume=11;,citation_journal_title=American Economic Journal: Applied Economics;">
+<meta name="citation_reference" content="citation_title=Are Mergers Beneficial to Consumers? Evidence from the Market for Bank Deposits;,citation_author=Dario Focarelli;,citation_author=Fabio Panetta;,citation_publication_date=2003;,citation_cover_date=2003;,citation_year=2003;,citation_issue=4;,citation_doi=10.1257/000282803769206241;,citation_volume=93;,citation_journal_title=American Economic Review;">
+<meta name="citation_reference" content="citation_title=Do Substantial Horizontal Mergers Generate Significant Price Effects? Evidence from the Banking Industry;,citation_author=Robin A. Prager;,citation_author=Timothy H. Hannan;,citation_publication_date=1998;,citation_cover_date=1998;,citation_year=1998;,citation_issue=4;,citation_doi=10.1111/1467-6451.00082;,citation_volume=46;,citation_journal_title=The Journal of Industrial Economics;">
+<meta name="citation_reference" content="citation_title=Bank Mergers and Crime: The Real and Social Effects of Credit Market Competition;,citation_author=Mark J. Garmaise;,citation_author=Tobias J. Moskowitz;,citation_publication_date=2006;,citation_cover_date=2006;,citation_year=2006;,citation_issue=2;,citation_doi=10.1111/j.1540-6261.2006.00847.x;,citation_volume=61;,citation_journal_title=The Journal of Finance;">
+<meta name="citation_reference" content="citation_title=The Effect of Mergers in Search Markets: Evidence from the Canadian Mortgage Industry;,citation_author=Jason Allen;,citation_author=Robert Clark;,citation_author=Jean-François Houde;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;,citation_issue=10;,citation_doi=10.1257/aer.104.10.3365;,citation_volume=104;,citation_journal_title=American Economic Review;">
+<meta name="citation_reference" content="citation_title=Spatial Differentiation and Vertical Mergers in Retail Markets for Gasoline;,citation_author=Jean-François Houde;,citation_publication_date=2012;,citation_cover_date=2012;,citation_year=2012;,citation_issue=5;,citation_doi=10.1257/aer.102.5.2147;,citation_volume=102;,citation_journal_title=American Economic Review;">
+<meta name="citation_reference" content="citation_title=Location and Competition in Retail Banking;,citation_author=Katherine Ho;,citation_author=Joy Ishii;,citation_publication_date=2011;,citation_cover_date=2011;,citation_year=2011;,citation_issue=5;,citation_doi=10.1016/j.ijindorg.2010.11.004;,citation_volume=29;,citation_journal_title=International Journal of Industrial Organization;">
+<meta name="citation_reference" content="citation_title=Spillovers from Entry: The Impact of Bank Branch Network Expansion;,citation_author=Joseph Kuehn;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_issue=4;,citation_doi=10.1111/1756-2171.12258;,citation_volume=49;,citation_journal_title=The RAND Journal of Economics;">
+<meta name="citation_reference" content="citation_title=The Geographic Flow of Bank Funding and Access to Credit: Branch Networks, Synergies, and Local Competition;,citation_author=Victor Aguirregabiria;,citation_author=Robert Clark;,citation_author=Hui Wang;,citation_publication_date=2025;,citation_cover_date=2025;,citation_year=2025;,citation_issue=6;,citation_doi=10.1257/aer.20200374;,citation_volume=115;,citation_journal_title=American Economic Review;">
+<meta name="citation_reference" content="citation_title=Testing for Localization Using Micro-Geographic Data;,citation_author=Gilles Duranton;,citation_author=Henry G. Overman;,citation_publication_date=2005;,citation_cover_date=2005;,citation_year=2005;,citation_issue=4;,citation_doi=10.1111/0034-6527.00362;,citation_volume=72;,citation_journal_title=The Review of Economic Studies;">
+<meta name="citation_reference" content="citation_title=Modelling Spatial Patterns;,citation_author=B. D. Ripley;,citation_publication_date=1977;,citation_cover_date=1977;,citation_year=1977;,citation_issue=2;,citation_doi=10.1111/j.2517-6161.1977.tb01615.x;,citation_volume=39;,citation_journal_title=Journal of the Royal Statistical Society: Series B;">
+<meta name="citation_reference" content="citation_title=Global Envelope Tests for Spatial Processes;,citation_author=Mari Myllymäki;,citation_author=Tomáš Mrkvička;,citation_author=Pavel Grabarnik;,citation_author=Henri Seijo;,citation_author=Ute Hahn;,citation_publication_date=2017;,citation_cover_date=2017;,citation_year=2017;,citation_issue=2;,citation_doi=10.1111/rssb.12172;,citation_volume=79;,citation_journal_title=Journal of the Royal Statistical Society: Series B;">
+<meta name="citation_reference" content="citation_title=Local Indicators of Spatial Association—LISA;,citation_author=Luc Anselin;,citation_publication_date=1995;,citation_cover_date=1995;,citation_year=1995;,citation_issue=2;,citation_doi=10.1111/j.1538-4632.1995.tb00338.x;,citation_volume=27;,citation_journal_title=Geographical Analysis;">
+<meta name="citation_reference" content="citation_title=Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects;,citation_author=Liyang Sun;,citation_author=Sarah Abraham;,citation_publication_date=2021;,citation_cover_date=2021;,citation_year=2021;,citation_issue=2;,citation_doi=10.1016/j.jeconom.2020.09.006;,citation_volume=225;,citation_journal_title=Journal of Econometrics;">
+<meta name="citation_reference" content="citation_title=A More Credible Approach to Parallel Trends;,citation_author=Ashesh Rambachan;,citation_author=Jonathan Roth;,citation_publication_date=2023;,citation_cover_date=2023;,citation_year=2023;,citation_issue=5;,citation_doi=10.1093/restud/rdad018;,citation_volume=90;,citation_journal_title=Review of Economic Studies;">
+<meta name="citation_reference" content="citation_title=Merger Guidelines;,citation_author=U.S. Department of Justice;,citation_author=Federal Trade Commission;,citation_publication_date=2023;,citation_cover_date=2023;,citation_year=2023;,citation_technical_report_institution=U.S. Department of Justice; Federal Trade Commission;">
+<meta name="citation_reference" content="citation_title=BankFind Suite: Summary of Deposits;,citation_author=Federal Deposit Insurance Corporation;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://banks.data.fdic.gov/bankfind-suite/SOD;">
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">After the merger, which branches close, and where?</h1>
+            <p class="subtitle lead">PPOL 6805 / DSAN 6750: GIS for Spatial Data Science</p>
+          </div>
+
+    
+    <div class="quarto-title-meta-container">
+      <div class="quarto-title-meta-column-start">
+            <div class="quarto-title-meta-author">
+          <div class="quarto-title-meta-heading">Author</div>
+          <div class="quarto-title-meta-heading">Affiliation</div>
+          
+                <div class="quarto-title-meta-contents">
+            <p class="author">Norman </p>
+          </div>
+                <div class="quarto-title-meta-contents">
+                    <p class="affiliation">
+                        Georgetown University
+                      </p>
+                  </div>
+                    </div>
+        
+        <div class="quarto-title-meta">
+
+                      
+                <div>
+            <div class="quarto-title-meta-heading">Published</div>
+            <div class="quarto-title-meta-contents">
+              <p class="date">December 9, 2026</p>
+            </div>
+          </div>
+          
+                
+              </div>
+      </div>
+      <div class="quarto-title-meta-column-end quarto-other-formats-target">
+      </div>
+    </div>
+
+    <div>
+      <div class="abstract">
+        <div class="block-title">Abstract</div>
+        <p>We study which branches close after U.S. bank mergers effective 2011 to 2024, using the FDIC Summary of Deposits. Within the counties each merger touches, the bought bank’s branches close within two years more often than the buyer’s, and the bought bank’s closed branches sit nearer the buyer’s branches than a random relabelling would put them (999 simulations each). The first result is smaller when the two banks of a deal are compared with bank size held fixed. The evidence is descriptive, not causal.</p>
+      </div>
+    </div>
+
+
+    <div class="quarto-other-links-text-target">
+    </div>  </div>
+</header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review"><span class="header-section-number">2</span> Literature Review</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology"><span class="header-section-number">3</span> Methodology</a>
+  <ul class="collapse">
+  <li><a href="#data-and-sample" id="toc-data-and-sample" class="nav-link" data-scroll-target="#data-and-sample"><span class="header-section-number">3.1</span> Data and sample</a></li>
+  <li><a href="#test-of-h1-random-labelling-of-which-branches-closed" id="toc-test-of-h1-random-labelling-of-which-branches-closed" class="nav-link" data-scroll-target="#test-of-h1-random-labelling-of-which-branches-closed"><span class="header-section-number">3.2</span> Test of H1: random labelling of which branches closed</a></li>
+  <li><a href="#test-of-h2-cross-type-k-and-pair-correlation" id="toc-test-of-h2-cross-type-k-and-pair-correlation" class="nav-link" data-scroll-target="#test-of-h2-cross-type-k-and-pair-correlation"><span class="header-section-number">3.3</span> Test of H2: cross-type K and pair correlation</a></li>
+  <li><a href="#regressions-and-robustness" id="toc-regressions-and-robustness" class="nav-link" data-scroll-target="#regressions-and-robustness"><span class="header-section-number">3.4</span> Regressions and robustness</a></li>
+  </ul></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis"><span class="header-section-number">4</span> Exploratory Data Analysis</a></li>
+  <li><a href="#hypothesis-testing" id="toc-hypothesis-testing" class="nav-link" data-scroll-target="#hypothesis-testing"><span class="header-section-number">5</span> Hypothesis Testing</a>
+  <ul class="collapse">
+  <li><a href="#h1-bought-bank-branches-close-more-often" id="toc-h1-bought-bank-branches-close-more-often" class="nav-link" data-scroll-target="#h1-bought-bank-branches-close-more-often"><span class="header-section-number">5.1</span> H1: bought-bank branches close more often</a></li>
+  <li><a href="#h2-closures-sit-near-the-buyers-branches" id="toc-h2-closures-sit-near-the-buyers-branches" class="nav-link" data-scroll-target="#h2-closures-sit-near-the-buyers-branches"><span class="header-section-number">5.2</span> H2: closures sit near the buyer’s branches</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">6</span> Discussion</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">7</span> Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix">Appendix</a></li>
+  </ul>
+<div class="quarto-alternate-notebooks"><h2>Notebooks</h2><ul><li><a href="index-preview.html"><i class="bi bi-journal-code"></i>Article Notebook</a></li></ul></div></nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+  
+
+
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>The application area is retail banking: where bank branches sit, and how mergers redraw that map. When two banks merge, the combined bank often closes branches. Two accounts predict different maps. If the bank is removing duplicate offices, closures should fall where the two networks sit close together. If it is simply weeding out weak offices of the bank it bought, closures need not depend on where the buyer already is.</p>
+<p>We study mergers with an effective date from 2011 to 2024, using the annual Summary of Deposits <span class="citation" data-cites="fdicsod">(<a href="#ref-fdicsod" role="doc-biblioref">Federal Deposit Insurance Corporation 2026</a>)</span>. The <strong>bought bank</strong> is the one acquired and the <strong>buyer</strong> is the acquirer. We state two hypotheses.</p>
+<ul>
+<li><strong>H1 (first-order: how many).</strong> Within a merger, the bought bank’s branches are more likely to close within two years than the buyer’s branches.</li>
+<li><strong>H2 (second-order: where, relative to others).</strong> The bought bank’s closed branches have more of the buyer’s branches nearby than a random choice of the bought bank’s branches would.</li>
+</ul>
+<p>In the main sample, 12.8% of the bought bank’s branches closed within two years, against 6.6% of the buyer’s and 4.9% for local non-merging banks. Both hypotheses are supported by 999-draw random-labelling tests (p ≤ 0.001 for H1; p ≤ 0.001 for H2). The size of the H1 gap depends on what is held fixed, and nothing here establishes cause.</p>
+<p><span class="citation" data-cites="benson2024">Benson et al. (<a href="#ref-benson2024" role="doc-biblioref">2024</a>)</span> already show that bank mergers between nearby branch networks lead to harms including branch closures. This paper is descriptive. What it adds is a comparison of the bought bank’s branches with the buyer’s inside each merger, a permutation test of where closures fall within each county a merger touches, and an event study of when they happen.</p>
+</section>
+<section id="literature-review" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Literature Review</h1>
+<p><strong>Bank mergers and local markets.</strong> Several studies ask what mergers do to prices. <span class="citation" data-cites="prager1998">Prager and Hannan (<a href="#ref-prager1998" role="doc-biblioref">1998</a>)</span> find that in 1991 to 1994, deposit rates offered by merging banks and their local rivals fell by more in markets with substantial horizontal mergers than in markets without them, which they read as increased market power. <span class="citation" data-cites="focarelli2003">Focarelli and Panetta (<a href="#ref-focarelli2003" role="doc-biblioref">2003</a>)</span> find that adverse price changes from consolidation are temporary and that efficiency gains dominate in the long run. In the Canadian mortgage market, <span class="citation" data-cites="allen2014">Allen, Clark, and Houde (<a href="#ref-allen2014" role="doc-biblioref">2014</a>)</span> show that a merger’s effect differs across borrowers, with search frictions part of the explanation. Effects also reach beyond prices: <span class="citation" data-cites="garmaise2006">Garmaise and Moskowitz (<a href="#ref-garmaise2006" role="doc-biblioref">2006</a>)</span> find that neighbourhoods experiencing more bank mergers have higher interest rates, less construction, lower prices, poorer incoming households and more property crime.</p>
+<p><strong>Location and branch networks.</strong> Distance matters to depositors and borrowers. <span class="citation" data-cites="ho2011">Ho and Ishii (<a href="#ref-ho2011" role="doc-biblioref">2011</a>)</span> estimate demand for deposits with a cost of travelling to a branch. <span class="citation" data-cites="nguyen2019">Nguyen (<a href="#ref-nguyen2019" role="doc-biblioref">2019</a>)</span> uses variation from post-merger branch consolidation and finds that closings lead to a persistent, highly local decline in small business lending. Branch networks also shape competition <span class="citation" data-cites="kuehn2018">(<a href="#ref-kuehn2018" role="doc-biblioref">Kuehn 2018</a>)</span> and the geographic flow of credit <span class="citation" data-cites="aguirregabiria2025">(<a href="#ref-aguirregabiria2025" role="doc-biblioref">Aguirregabiria, Clark, and Wang 2025</a>)</span>. Spatial competition is central to merger analysis in other retail markets as well, for example gasoline <span class="citation" data-cites="houde2012">(<a href="#ref-houde2012" role="doc-biblioref">Houde 2012</a>)</span>.</p>
+<p><strong>Proximity and closures.</strong> The closest study is <span class="citation" data-cites="benson2024">Benson et al. (<a href="#ref-benson2024" role="doc-biblioref">2024</a>)</span>. They argue that concentration screens built on predefined markets miss effects predicted by how close the merging branch networks are, and their difference-in-differences estimates show that close-proximity acquisitions have harmful effects, including branch closures, even below the usual concentration threshold. <strong>That proximity predicts closures is therefore not a new finding of this paper.</strong> Our contribution is narrower: we compare the two banks’ branches inside each deal, test where closures fall with branch-level random labelling, and cover mergers through 2024.</p>
+<p><strong>Testing spatial patterns.</strong> Measuring clustering with fixed areas depends on where boundaries are drawn; <span class="citation" data-cites="duranton2005">Duranton and Overman (<a href="#ref-duranton2005" role="doc-biblioref">2005</a>)</span> instead use distance-based tests that treat space as continuous. We follow that logic. The statistical tools are cited in the next section.</p>
+</section>
+<section id="methodology" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Methodology</h1>
+<section id="data-and-sample" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="data-and-sample"><span class="header-section-number">3.1</span> Data and sample</h2>
+<p>The Summary of Deposits records every U.S. branch each 30 June. We use 2010 to 2026. A branch keeps a permanent location ID through changes of owner. Mergers are detected when at least half of a bank’s tracked branches (at least three) move to one new charter, and are checked against Federal Reserve ownership records: excluding failures, 96% match on the bought bank. The baseline year <span class="math inline">\(L\)</span> is the last 30 June before the earlier of the holding-company combination and the charter change.</p>
+<div class="cell">
+<div id="tbl-sample" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Merger detection. Rows 1-6 are removal steps ending with the strict sample, which removes every chain; the last row is the primary sample, which removes only relay chains.
+</figcaption>
+<div aria-describedby="tbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 91%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Effective date outside 2011-2024</td>
+<td style="text-align: right;">195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Failure or assisted deal</td>
+<td style="text-align: right;">119</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same holding company</td>
+<td style="text-align: right;">248</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No identifiable buyer at baseline</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chain (a party in another merger in the window)</td>
+<td style="text-align: right;">765</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Left after all removals (strict sample)</td>
+<td style="text-align: right;">640</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Primary sample: strict sample plus chain mergers, 152 relay chains removed</td>
+<td style="text-align: right;">1,253</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+<a class="quarto-notebook-link" id="nblink-1" href="index-preview.html">Source: Article Notebook</a></div>
+<p>Of 1,972 candidate mergers, <strong>1,253</strong> form the primary sample and 640 the strict sample. A branch is <strong>closed</strong> if it is present at <span class="math inline">\(L\)</span> and absent two years later: <span class="math display">\[\text{closed}_i = \mathbf 1\{i \in S_L\}\;\mathbf 1\{i \notin S_{L+2}\},\]</span> where <span class="math inline">\(S_t\)</span> is the set of branch IDs in year <span class="math inline">\(t\)</span>. A branch moved to a third bank is a divestiture, not a closure. Limited-service offices are excluded. <strong>Controls</strong> are branches, in the same counties, of banks and holding companies in no merger in the same window.</p>
+</section>
+<section id="test-of-h1-random-labelling-of-which-branches-closed" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="test-of-h1-random-labelling-of-which-branches-closed"><span class="header-section-number">3.2</span> Test of H1: random labelling of which branches closed</h2>
+<p>Take each merger-by-county cell <span class="math inline">\(s\)</span> holding both banks, with <span class="math inline">\(n_s\)</span> branches, <span class="math inline">\(n^B_s\)</span> of them the bought bank’s and <span class="math inline">\(m_s\)</span> closed. With <span class="math inline">\(X_s\)</span> closed bought-bank branches and <span class="math inline">\(m = \sum_s m_s\)</span>, the statistic is <span class="math display">\[T = \frac{1}{m} \sum_s \Big( X_s - m_s \frac{n^B_s}{n_s} \Big),\]</span> the excess of bought-bank closures over what chance would give, per closure. This is random labelling (course Week 10) applied to counts: the null keeps every cell’s branches and number of closures and lets which branches closed be random. Shuffling within merger-by-county cells rather than across the country keeps each cell’s base rate of closures fixed, so differences between regions or mergers cannot produce the result (the base-rate null models of course Week 10). We draw it 999 times; the one-sided p-value is <span class="math inline">\((1 + \#\{T^{(d)} \ge T\})/1000\)</span>. With 999 draws the smallest possible p-value is 0.001, so a result that no draw reaches is written p ≤ 0.001 here and throughout. The design, samples and seed were set out in the project plan on 27 November 2026, before the test was run that day.</p>
+</section>
+<section id="test-of-h2-cross-type-k-and-pair-correlation" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="test-of-h2-cross-type-k-and-pair-correlation"><span class="header-section-number">3.3</span> Test of H2: cross-type K and pair correlation</h2>
+<p>For bought-bank branch <span class="math inline">\(i\)</span> let <span class="math inline">\(M_i(r)\)</span> be the number of the buyer’s branches within <span class="math inline">\(r\)</span> miles. With cells and closures as above, <span class="math display">\[D(r) = \frac{1}{m^B}\Big[\sum_{i\ \text{closed}} M_i(r) - \sum_s \frac{m^B_s}{n^B_s} \sum_{i \in s} M_i(r)\Big],\]</span> where <span class="math inline">\(m^B_s\)</span> is the number of closed bought-bank branches in cell <span class="math inline">\(s\)</span> and <span class="math inline">\(m^B = \sum_s m^B_s\)</span>. This is a pooled, stratified version of the cross-type K function <span class="citation" data-cites="ripley1977">(<a href="#ref-ripley1977" role="doc-biblioref">Ripley 1977</a>)</span>, the two-type form of the K function (course Weeks 8 and 9): it counts the buyer’s branches around closed bought-bank branches rather than points of one type around each other. Counting only the buyer’s branches in each 0.25-mile ring instead of within <span class="math inline">\(r\)</span> gives a binned analogue of the pair-correlation function. Closure labels are shuffled 999 times within merger-by-county cells, and a global envelope test gives one p-value over the 20 distance bands from 0.25 to 5 miles <span class="citation" data-cites="myllymaki2017">(<a href="#ref-myllymaki2017" role="doc-biblioref">Myllymäki et al. 2017</a>)</span>: checking each band against its own pointwise envelope would flag some band by chance, while the global envelope holds the error rate for the whole curve (course Weeks 9 and 10 compare observed and simulated curves). For three large mergers we also compute the cross-type K and pair-correlation functions directly: there the buyer’s branches stay fixed and the closed label is shuffled among all of the bought bank’s branches across the whole merger area (the union of its counties), not within each county as in the pooled test.</p>
+</section>
+<section id="regressions-and-robustness" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="regressions-and-robustness"><span class="header-section-number">3.4</span> Regressions and robustness</h2>
+<p>The main robustness model, the <strong>same-deal model</strong>, compares the two banks of the same merger <span class="math inline">\(e\)</span>: <span class="math display">\[\text{closed}_i = \alpha_{e(i)} + \beta_1\,\text{bought}_i + \beta_2\,\text{dh}_i + \beta_3\,(\text{bought}_i \times \text{dh}_i) + X_i'\gamma + \varepsilon_i,\]</span> where <span class="math inline">\(\text{dh}_i\)</span> is the county change in the Herfindahl-Hirschman Index (HHI, the sum of squared deposit shares) divided by 100, and <span class="math inline">\(X\)</span> holds branch and bank controls. The change is 2 × (bought bank’s share) × (buyer’s share). Using deposit shares is our assumption; the thresholds in <span class="citation" data-cites="mergerguidelines2023">U.S. Department of Justice and Federal Trade Commission (<a href="#ref-mergerguidelines2023" role="doc-biblioref">2023</a>)</span> are only a modern benchmark. Standard errors are clustered by the buyer’s holding company. Further designs replace the buyer with branches of banks bought at least four years later, or draw 999 fake mergers from non-merging banks of similar size (placebos). The event study stacks each merger with same-county non-merging banks. Because estimates can be distorted when treatment starts at different dates, we also run the estimator of <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span>; pre-trend bounds follow <span class="citation" data-cites="rambachan2023">Rambachan and Roth (<a href="#ref-rambachan2023" role="doc-biblioref">2023</a>)</span>. Two supporting checks use the same branches: a branch-level logit with flexible controls, overlap bins and year, buyer-parent or merger effects, and a county-level negative binomial model of closure counts with the branches open before the merger as exposure; their assumption checks are in <a href="#tbl-checks" class="quarto-xref">Table&nbsp;6</a>.</p>
+<p><strong>Coordinates.</strong> Areas, densities, county overlap, K and pair-correlation functions and the maps use EPSG:5070, an equal-area projection in metres (course Week 4), so areas and distances compare across states; Web Mercator (EPSG:3857) is used only to display web maps, never to measure. Branch-to-branch proximity variables use great-circle (haversine) miles computed from latitude and longitude, which needs no projection; in the contiguous US they differ from straight-line EPSG:5070 distances by a median of 0.385%, just above a tolerance set in advance (0.3%). Each branch is placed in its 2020 county by its coordinates (point in polygon, or the reported county code when coordinates are missing), so markets stay the same across years (course Week 6), and metropolitan, micropolitan or rural status comes from the 2020 Census metro-area (CBSA) boundaries. Spatial analysis uses R (sf, spdep, spatstat, GET).</p>
+</section>
+</section>
+<section id="exploratory-data-analysis" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Exploratory Data Analysis</h1>
+<p>Among unique branches, each assigned to its first merger, the bought bank closed 12.8% and the buyer 6.6%. Averaging by buyer (n = 669), the paired gap is 4.4 points (95% interval 3.4 to 5.5).</p>
+<p>Closure rates also cluster in space, measured with global and local Moran’s I <span class="citation" data-cites="anselin1995">(<a href="#ref-anselin1995" role="doc-biblioref">Anselin 1995</a>)</span> and queen-contiguity weights. Global Moran’s I is <strong>0.171</strong> for county closure rates (1,544 counties, p ≤ 0.001) and 0.143 for the excess over each county’s background rate. Locally, at raw permutation p &lt; 0.05 (999 permutations), 120 of the 1,495 counties tested are flagged (the 49 counties with no neighbouring analysed county enter the global statistic with a zero spatial lag but have no local value): 47 High-High, 38 Low-Low and 35 high or low outliers. Chance alone would flag about 75 at this level, so these clusters are <strong>exploratory</strong>: none is claimed as a confirmed hot spot, and the pattern reads as a broad regional one.</p>
+<div id="fig-rates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/fig02_county_closure_rate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: County closure rates of merger-affected branches (counties with at least 10 such branches)."><img src="images/fig02_county_closure_rate.png" class="img-fluid figure-img" style="width:95.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: County closure rates of merger-affected branches (counties with at least 10 such branches).
+</figcaption>
+</figure>
+</div>
+<div id="fig-lisa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/fig04_local_morans_rate.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Local Moran’s I clusters of county closure rates of merger-event branches: raw permutation p < 0.05, 999 permutations; exploratory, not confirmed hot spots."><img src="images/fig04_local_morans_rate.png" class="img-fluid figure-img" style="width:95.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Local Moran’s I clusters of county closure rates of merger-event branches: raw permutation p &lt; 0.05, 999 permutations; exploratory, not confirmed hot spots.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-intensity" class="quarto-xref">Figure&nbsp;3</a> shows first-order intensity (branches per square kilometre, smoothed with a 3-mile Gaussian kernel) for one case: where the buyer’s branches are, and where the bought bank’s closed branches are. The panels use separate colour scales and are a visual comparison, not a test.</p>
+<div id="fig-intensity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-intensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/fig17_intensity_map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Huntington buying FirstMerit: kernel intensity (3-mile Gaussian kernel) of the buyer’s branches and of the bought bank’s closed branches, core of the market, over county lines and state borders. Each panel is shaded from its own lowest to highest value."><img src="images/fig17_intensity_map.png" class="img-fluid figure-img" style="width:85.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Huntington buying FirstMerit: kernel intensity (3-mile Gaussian kernel) of the buyer’s branches and of the bought bank’s closed branches, core of the market, over county lines and state borders. Each panel is shaded from its own lowest to highest value.
+</figcaption>
+</figure>
+</div>
+<p><strong>Before the merger.</strong> In the two years before a deal, bought banks closed <em>fewer</em> branches than their buyers (-1.1 points, p = 0.004), against +4.4 points afterwards. The event study below, which uses a different comparison, does not show a flat pre-period. The pre-merger evidence is mixed.</p>
+</section>
+<section id="hypothesis-testing" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Hypothesis Testing</h1>
+<section id="h1-bought-bank-branches-close-more-often" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="h1-bought-bank-branches-close-more-often"><span class="header-section-number">5.1</span> H1: bought-bank branches close more often</h2>
+<div class="cell">
+<div id="tbl-h1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-h1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: H1 random-labelling tests, 999 draws. Branches counts both banks’ branches in the informative cells, Bought bank the bought bank’s branches among them; Obs. % and Exp. % are closure percentages of those bought-bank branches, observed and expected if ownership did not matter.
+</figcaption>
+<div aria-describedby="tbl-h1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 19%">
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample</th>
+<th style="text-align: left;">Shuffled within</th>
+<th style="text-align: right;">Cells</th>
+<th style="text-align: right;">Branches</th>
+<th style="text-align: right;">Bought bank</th>
+<th style="text-align: right;">Obs. %</th>
+<th style="text-align: right;">Exp. %</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Primary</td>
+<td style="text-align: left;">merger and county</td>
+<td style="text-align: right;">1,149</td>
+<td style="text-align: right;">12,109</td>
+<td style="text-align: right;">5,111</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">23.2</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Primary</td>
+<td style="text-align: left;">merger</td>
+<td style="text-align: right;">827</td>
+<td style="text-align: right;">90,220</td>
+<td style="text-align: right;">14,325</td>
+<td style="text-align: right;">15.1</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Strict (no chain)</td>
+<td style="text-align: left;">merger and county</td>
+<td style="text-align: right;">563</td>
+<td style="text-align: right;">6,901</td>
+<td style="text-align: right;">3,042</td>
+<td style="text-align: right;">26.3</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strict (no chain)</td>
+<td style="text-align: left;">merger</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">31,953</td>
+<td style="text-align: right;">7,648</td>
+<td style="text-align: right;">14.7</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">No repeat buyer</td>
+<td style="text-align: left;">merger and county</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">8,102</td>
+<td style="text-align: right;">3,551</td>
+<td style="text-align: right;">27.6</td>
+<td style="text-align: right;">22.6</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No repeat buyer</td>
+<td style="text-align: left;">merger</td>
+<td style="text-align: right;">416</td>
+<td style="text-align: right;">39,830</td>
+<td style="text-align: right;">9,012</td>
+<td style="text-align: right;">15.2</td>
+<td style="text-align: right;">10.8</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">First merger per branch</td>
+<td style="text-align: left;">merger and county</td>
+<td style="text-align: right;">446</td>
+<td style="text-align: right;">4,409</td>
+<td style="text-align: right;">1,880</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">23.2</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">First merger per branch</td>
+<td style="text-align: left;">merger</td>
+<td style="text-align: right;">546</td>
+<td style="text-align: right;">34,445</td>
+<td style="text-align: right;">9,078</td>
+<td style="text-align: right;">15.5</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In the primary test, 1,435 of the closures in 1,149 merger-county cells belong to the bought bank, against 1,185 expected. No draw reached the observed value (one-sided p ≤ 0.001; two-sided p ≤ 0.001), and all eight versions in <a href="#tbl-h1" class="quarto-xref">Table&nbsp;2</a> agree. Only cells with both banks and both outcomes carry information, so these rates are higher than the overall rates and apply to markets where the two banks meet. The H1 and H2 tests use different cells: H1 shuffles among both banks’ branches, so it keeps merger-county cells holding both banks with some but not all branches closed (1,149 cells, 12,109 branches, 1,435 bought-bank closures); H2 shuffles only among the bought bank’s branches, so it keeps cells where some but not all of them closed, whether or not the buyer has a branch in that county (985 cells, 6,290 bought-bank branches, 1,674 closed).</p>
+<div id="fig-h1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-h1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/fig32_h1_random_labelling.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: H1: observed excess bought-bank closures (red) against 999 random-labelling draws."><img src="images/fig32_h1_random_labelling.png" class="img-fluid figure-img" style="width:95.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-h1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: H1: observed excess bought-bank closures (red) against 999 random-labelling draws.
+</figcaption>
+</figure>
+</div>
+<p>This test holds the merger and county fixed but <strong>not branch or bank size</strong>. Comparing the two banks of the same deal, with controls (the <strong>same-deal model</strong>), the gap is <strong>3.46 (95% interval 0.90 to 6.02) points</strong>, against 6.31 when all deals are pooled with year effects only. About half of the same-deal raw gap disappears once bank size is controlled (6.2 to 3.4 points). That reduction should not be read as “size explains half”: within a deal, bank size takes only two values, one per bank, so its effect is estimated only from how the size gap differs across deals. A placebo points the other way: pairing each real buyer with a non-merging bank of the bought bank’s size gives a gap of -3.1 points (95% of draws -5.2 to -0.7), so a small bank does not close more than the buyer simply because it is small (the buyer is itself merging, so this is a check on size, not a clean baseline). The same-deal gap also depends on weighting: counting every deal once instead of every branch gives 1.86 points (95% interval 0.31 to 3.41), so large deals carry much of the branch-weighted estimate. The regression table is in <a href="#tbl-reg" class="quarto-xref">Table&nbsp;4</a>.</p>
+<p><strong>Timing.</strong> <a href="#fig-event" class="quarto-xref">Figure&nbsp;5</a> compares each group’s yearly closure rate with same-county non-merging banks, relative to the year before the baseline. The bought bank is 5.8 (3.5 to 8.2) points higher in the merger year, 4.0 (2.8 to 5.2) one year later and 2.9 (1.2 to 4.6) two years later. <strong>The pre-trend test fails:</strong> the hypothesis that years −3 and −2 equal year −1 is rejected for the buyer (p = 0.002) and for both groups jointly (p = 0.003), though not for the bought bank alone (p = 0.116). Year −2 is elevated and year −1 unusually low, so part of the jump is a rebound from the reference year. The <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#ref-sun2021" role="doc-biblioref">2021</a>)</span> estimator, on a county-level panel with a different control group, gives 5.4, 5.3 and 5.1 points for the bought bank in the same years. This figure describes timing; it does not show a clean break caused by the merger.</p>
+<div id="fig-event" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/fig27_event_study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Stacked event study: closure gap against same-county non-merging banks, relative to year −1. Wide caps: bought bank; narrow caps: buyer."><img src="images/fig27_event_study.png" class="img-fluid figure-img" style="width:95.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Stacked event study: closure gap against same-county non-merging banks, relative to year −1. Wide caps: bought bank; narrow caps: buyer.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="h2-closures-sit-near-the-buyers-branches" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="h2-closures-sit-near-the-buyers-branches"><span class="header-section-number">5.2</span> H2: closures sit near the buyer’s branches</h2>
+<p>In the primary pooled test (6,290 bought-bank branches, 1,674 closed), closed branches have 0.14 more of the buyer’s branches within 3 miles than random labelling predicts (p ≤ 0.001). Dropping any one of 453 mergers in turn leaves p ≤ 0.001 every time.</p>
+<p>The short-range excess does not depend on shared or ZIP-level locations. In the cells the test uses, 48 of the 1,674 closed bought-bank branches (2.9%) have a buyer branch within 0.05 mile, against 0.9% of those that stayed open, and 6.1% of the closed ones have ZIP-level geocodes. Removing those near-identical pairs lowers the excess in the first 0.25-mile ring from 0.053 to 0.041 (upper edge of the envelope 0.014), and dropping ZIP-level geocodes gives 0.051 (5,824 branches, 1,553 closed: besides the 102 closed ZIP-level branches, 19 closed branches drop out because their cells no longer hold both open and closed branches); in both, the ring excess stays above the envelope up to 1 mile and p ≤ 0.001.</p>
+<p><strong>Is it only density?</strong> Closed branches may sit in denser parts of a county, where every bank has more branches nearby. Re-running the same test with the branches of every other bank (neither merging party) in place of the buyer’s shows some of this: closed bought-bank branches also have more rival branches nearby than chance predicts (p = 0.004 cumulative, p = 0.023 in rings). The excess is far smaller relative to how many neighbours a branch usually has: within 1 mile, closed branches have 47% more buyer branches than the average bought-bank branch, but only 6% more rival branches. Density is part of the H2 pattern, but relative to typical neighbour counts the excess near the buyer is several times larger than near rivals, so density alone does not explain it.</p>
+<div id="cell-fig-pooled" class="cell">
+<div class="cell-output-display">
+<div id="fig-pooled" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pooled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-pooled-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Pooled random labelling within merger and county, 999 simulations. Top: cumulative excess (K-type). Bottom: excess in each 0.25-mile ring (pair-correlation type). Red: observed; grey: 95% global envelope."><img src="index_files/figure-html/fig-pooled-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pooled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Pooled random labelling within merger and county, 999 simulations. Top: cumulative excess (K-type). Bottom: excess in each 0.25-mile ring (pair-correlation type). Red: observed; grey: 95% global envelope.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The ring panel shows <strong>where</strong> the excess sits: it is above the envelope up to about 1 mile and mostly inside it farther out, with negative values at some distances beyond about 3 miles (p ≤ 0.001 over the whole range). The within-county evidence is therefore for very local clustering. The cumulative curve stays high because it carries the short-distance excess forward.</p>
+<div class="cell">
+<div id="tbl-case" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-case-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Case studies, 999 simulations each: p-values for closed bought-bank branches lying near the buyer’s branches.
+</figcaption>
+<div aria-describedby="tbl-case-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 23%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Merger</th>
+<th style="text-align: right;">Bought-bank branches</th>
+<th style="text-align: right;">Closed</th>
+<th style="text-align: right;">p, cross-K</th>
+<th style="text-align: right;">p, pair correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">BB&amp;T buying SunTrust</td>
+<td style="text-align: right;">1,121</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">≤ 0.001</td>
+<td style="text-align: right;">0.006</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KeyBank buying First Niagara</td>
+<td style="text-align: right;">367</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">≤ 0.001</td>
+<td style="text-align: right;">0.002</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Huntington buying FirstMerit</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">≤ 0.001</td>
+<td style="text-align: right;">≤ 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>All three case studies reject random labelling (<a href="#tbl-case" class="quarto-xref">Table&nbsp;3</a>). The cross-type K curves are in <a href="#fig-casek" class="quarto-xref">Figure&nbsp;7</a>. The pair-correlation curves (<a href="#fig-pcf" class="quarto-xref">Figure&nbsp;8</a>, top row) are very noisy at short distances: they stay inside the envelope below about 1.5 to 2.7 miles, depending on the merger. The bottom row zooms on 2 to 5 miles: beyond about 1.9 miles (BB&amp;T), 1.5 miles (Huntington) and 2.7 miles (KeyBank) the observed curve lies above the envelope by small amounts.</p>
+<div id="cell-fig-casek" class="cell">
+<div class="cell-output-display">
+<div id="fig-casek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-casek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-casek-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Case-study cross-type K (closed bought-bank branches to the buyer’s branches): observed minus the mean of 999 random-labelling simulations (red), with the 95% global envelope (grey)."><img src="index_files/figure-html/fig-casek-1.png" class="img-fluid figure-img" width="720"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-casek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Case-study cross-type K (closed bought-bank branches to the buyer’s branches): observed minus the mean of 999 random-labelling simulations (red), with the 95% global envelope (grey).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-fig-pcf" class="cell">
+<div class="cell-output-display">
+<div id="fig-pcf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pcf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-pcf-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Case-study cross-type pair correlation g(r): observed minus the mean of 999 random-labelling simulations (red), with the 95% global envelope (grey). Top: full range. Bottom: zoom on 2 to 5 miles, with the vertical scale set by the curves beyond 2.7 miles (values outside the panel are drawn at its edge). g(r) is a ratio without units (1 means as many buyer branches at distance r as under spatial randomness)."><img src="index_files/figure-html/fig-pcf-1.png" class="img-fluid figure-img" width="720"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pcf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Case-study cross-type pair correlation g(r): observed minus the mean of 999 random-labelling simulations (red), with the 95% global envelope (grey). Top: full range. Bottom: zoom on 2 to 5 miles, with the vertical scale set by the curves beyond 2.7 miles (values outside the panel are drawn at its edge). g(r) is a ratio without units (1 means as many buyer branches at distance r as under spatial randomness).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="discussion" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Discussion</h1>
+<p><strong>How robust is the H1 gap?</strong> Every estimate was checked against a rule fixed in advance: pre-trend p above 0.10, placebo p at most 0.05, at least 500 mergers, and a positive sign. Of the 20 estimates run, 13 meet every part. <a href="#fig-designs" class="quarto-xref">Figure&nbsp;9</a> and <a href="#tbl-designs" class="quarto-xref">Table&nbsp;5</a> show the 13 that bear on the conclusions (10 meet the rule, 3 miss it). The other 7 are variants of shown models (smaller samples, other fixed effects); 4 of them miss the rule, for too few mergers or a pre-trend p just under 0.10, and all 7 estimates are positive.</p>
+<ul>
+<li>Every same-deal model meets all four parts. Two of them are not distinguishable from zero: <strong>same deal + distance to partner</strong>, 2.31 (95% interval -0.26 to 4.88), and <strong>same deal, strict sample</strong>, 2.59 (95% interval -0.24 to 5.41).</li>
+<li>Comparing with <strong>banks bought at least four years later</strong> gives 9.82 (95% interval 8.06 to 11.59) points, but its event-study version rests on 471 mergers, below the 500 set in advance, and the version with state-by-year effects misses the pre-trend rule (p = 0.098).</li>
+<li>Pre-trend bounds are weak for the same-deal gap: a post-merger drift of 0.68 times the largest pre-merger bend would bring the three-year average to zero (against banks bought later: 2.97).</li>
+<li>Across 90 combinations of horizon, sample, distance controls and geocode handling, the gap runs from 0.9 to 11.3 points, with the interval above zero in 78.</li>
+</ul>
+<div id="cell-fig-designs" class="cell">
+<div class="cell-output-display">
+<div id="fig-designs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-designs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Estimates of the bought-bank closure gap that bear on the conclusions, with 95% intervals (points), and whether each meets every part of the pre-set rule."><img src="index_files/figure-html/fig-designs-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Estimates of the bought-bank closure gap that bear on the conclusions, with 95% intervals (points), and whether each meets every part of the pre-set rule.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>The gap is where the two banks meet.</strong> Within the same merger, with flexible controls, the bought bank’s extra closure rate is 0.7 (95% interval -1.7 to 3.1) points in counties where only one of the two banks has branches, against 7.5 (95% interval 3.6 to 11.3), 9.3 (95% interval 2.8 to 15.8) and 8.4 (95% interval 2.8 to 14.0) points where they overlap (county change in HHI of 0 to 100, 100 to 200 and over 200). The gap is a feature of overlapping markets, not of bought banks everywhere, though it does not grow with the amount of overlap.</p>
+<p><strong>Overlap and nearness cannot be separated.</strong> Adding distance to the merger partner’s nearest branch roughly halves the gap (6.3 to 3.1 points with year effects; <a href="#fig-distance" class="quarto-xref">Figure&nbsp;10</a>), while distance to the nearest rival bank leaves it unchanged (6.3 points). What matters is nearness to the partner, not branch density in general. Overlap and partner distance are strongly rank-correlated (Spearman -0.82), so one partly replaces the other. Partner distance may also be part of how closures happen, so controlling for it can remove part of the effect of interest.</p>
+<p><strong>Why the two pair-correlation results differ in range.</strong> The pooled ring test shuffles closures within each merger-county cell, so it compares branches in the same county and finds the excess within about 1 mile; the single-merger tests shuffle across the whole merger area, and a likely reason for their longer-distance excess is that closures concentrate in the parts of the market where the buyer is dense.</p>
+<div id="cell-fig-distance" class="cell">
+<div class="cell-output-display">
+<div id="fig-distance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-distance-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: The bought-bank effect and the overlap term with and without branch distances (percentage points, 95% intervals clustered by buyer parent; same rows within each specification). The primary specification is drawn in black."><img src="index_files/figure-html/fig-distance-1.png" class="img-fluid figure-img" width="720"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: The bought-bank effect and the overlap term with and without branch distances (percentage points, 95% intervals clustered by buyer parent; same rows within each specification). The primary specification is drawn in black.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Access and complaints (exploratory).</strong> Closed branches usually leave another bank nearby: 11.1% of the bought bank’s closed branches have no branch of any bank within one mile two years later, against 14.4% of those that stayed open. Complaints to the Consumer Financial Protection Bureau show no clear change under the buyer’s name (-4.7%, 95% interval -28.0 to +26.1). Neither measures service quality or prices.</p>
+<p><strong>Limits.</strong> Data are annual, so timing within a year is unknown. Deposit-based overlap is an assumption, and large headquarters branches distort local shares. Random labelling cannot separate a merger’s effect from local demand or from differences between the two banks’ branches. The county count model’s residuals remain spatially clustered even with state effects (Moran’s I 0.067, p = 0.012; <a href="#tbl-checks" class="quarto-xref">Table&nbsp;6</a>), so its p-values are descriptive, and the branch-level logit is miscalibrated in places.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">We claim</th>
+<th style="text-align: left;">We do not claim</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bought-bank branches close more often than the buyer’s</td>
+<td style="text-align: left;">That mergers <em>cause</em> these closures</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Closures sit near the buyer’s branches beyond random labelling, far more than near rival banks’ branches</td>
+<td style="text-align: left;">That proximity is a new finding, or that distance and overlap act separately</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The gap stays positive across the designs tried</td>
+<td style="text-align: left;">That its size is settled: it shrinks, sometimes to include zero, in strict designs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Closures mostly fall where other branches are nearby</td>
+<td style="text-align: left;">That customers are unharmed</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="conclusion" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Conclusion</h1>
+<p><strong>H1 is supported:</strong> within the same merger and county, the bought bank’s branches close more often than chance would assign to them (p ≤ 0.001), and within the same deal with controls the gap is about 3.5 points. <strong>H2 is supported:</strong> the bought bank’s closed branches sit near the buyer’s branches beyond random labelling (p ≤ 0.001), in the within-county test mainly at very short distances. Both fit the trimming of duplicate branches, but they are equally consistent with the buyer pruning the smaller bank’s weaker offices, and these data cannot separate the two. Both results are descriptive.</p>
+<p><strong>Roadmap.</strong></p>
+<ol type="1">
+<li>Compare completed mergers with announced deals that were cancelled (needs announcement data), a cleaner comparison than banks bought later.</li>
+<li>Use inhomogeneous K functions and matched controls to separate local branch density from merger effects.</li>
+<li>Improve geocodes and add branch openings and demand-side data (income, house prices).</li>
+<li>Test whether deposits move to nearby rivals after a closure.</li>
+<li>Add the 1996 to 2006 merger wave as a further sample.</li>
+</ol>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-aguirregabiria2025" class="csl-entry" role="listitem">
+Aguirregabiria, Victor, Robert Clark, and Hui Wang. 2025. <span>“<a href="https://doi.org/10.1257/aer.20200374">The Geographic Flow of Bank Funding and Access to Credit: Branch Networks, Synergies, and Local Competition</a>.”</span> <em>American Economic Review</em> 115 (6): 1818–56.
+</div>
+<div id="ref-allen2014" class="csl-entry" role="listitem">
+Allen, Jason, Robert Clark, and Jean-François Houde. 2014. <span>“<a href="https://doi.org/10.1257/aer.104.10.3365">The Effect of Mergers in Search Markets: Evidence from the <span>C</span>anadian Mortgage Industry</a>.”</span> <em>American Economic Review</em> 104 (10): 3365–96.
+</div>
+<div id="ref-anselin1995" class="csl-entry" role="listitem">
+Anselin, Luc. 1995. <span>“<a href="https://doi.org/10.1111/j.1538-4632.1995.tb00338.x">Local Indicators of Spatial Association—<span>LISA</span></a>.”</span> <em>Geographical Analysis</em> 27 (2): 93–115.
+</div>
+<div id="ref-benson2024" class="csl-entry" role="listitem">
+Benson, David, Samuel Blattner, Serafin Grundl, You Suk Kim, and Ken Onishi. 2024. <span>“<a href="https://doi.org/10.1257/mic.20220094">Concentration and Geographic Proximity in Antitrust Policy: Evidence from Bank Mergers</a>.”</span> <em>American Economic Journal: Microeconomics</em> 16 (3): 107–33.
+</div>
+<div id="ref-duranton2005" class="csl-entry" role="listitem">
+Duranton, Gilles, and Henry G. Overman. 2005. <span>“<a href="https://doi.org/10.1111/0034-6527.00362">Testing for Localization Using Micro-Geographic Data</a>.”</span> <em>The Review of Economic Studies</em> 72 (4): 1077–1106.
+</div>
+<div id="ref-fdicsod" class="csl-entry" role="listitem">
+Federal Deposit Insurance Corporation. 2026. <span>“<a href="https://banks.data.fdic.gov/bankfind-suite/SOD">BankFind Suite: Summary of Deposits</a>.”</span>
+</div>
+<div id="ref-focarelli2003" class="csl-entry" role="listitem">
+Focarelli, Dario, and Fabio Panetta. 2003. <span>“<a href="https://doi.org/10.1257/000282803769206241">Are Mergers Beneficial to Consumers? <span>E</span>vidence from the Market for Bank Deposits</a>.”</span> <em>American Economic Review</em> 93 (4): 1152–72.
+</div>
+<div id="ref-garmaise2006" class="csl-entry" role="listitem">
+Garmaise, Mark J., and Tobias J. Moskowitz. 2006. <span>“<a href="https://doi.org/10.1111/j.1540-6261.2006.00847.x">Bank Mergers and Crime: The Real and Social Effects of Credit Market Competition</a>.”</span> <em>The Journal of Finance</em> 61 (2): 495–538.
+</div>
+<div id="ref-ho2011" class="csl-entry" role="listitem">
+Ho, Katherine, and Joy Ishii. 2011. <span>“<a href="https://doi.org/10.1016/j.ijindorg.2010.11.004">Location and Competition in Retail Banking</a>.”</span> <em>International Journal of Industrial Organization</em> 29 (5): 537–46.
+</div>
+<div id="ref-houde2012" class="csl-entry" role="listitem">
+Houde, Jean-François. 2012. <span>“<a href="https://doi.org/10.1257/aer.102.5.2147">Spatial Differentiation and Vertical Mergers in Retail Markets for Gasoline</a>.”</span> <em>American Economic Review</em> 102 (5): 2147–82.
+</div>
+<div id="ref-kuehn2018" class="csl-entry" role="listitem">
+Kuehn, Joseph. 2018. <span>“<a href="https://doi.org/10.1111/1756-2171.12258">Spillovers from Entry: The Impact of Bank Branch Network Expansion</a>.”</span> <em>The RAND Journal of Economics</em> 49 (4): 964–94.
+</div>
+<div id="ref-myllymaki2017" class="csl-entry" role="listitem">
+Myllymäki, Mari, Tomáš Mrkvička, Pavel Grabarnik, Henri Seijo, and Ute Hahn. 2017. <span>“<a href="https://doi.org/10.1111/rssb.12172">Global Envelope Tests for Spatial Processes</a>.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 79 (2): 381–404.
+</div>
+<div id="ref-nguyen2019" class="csl-entry" role="listitem">
+Nguyen, Hoai-Luu Q. 2019. <span>“<a href="https://doi.org/10.1257/app.20170543">Are Credit Markets Still Local? <span>E</span>vidence from Bank Branch Closings</a>.”</span> <em>American Economic Journal: Applied Economics</em> 11 (1): 1–32.
+</div>
+<div id="ref-prager1998" class="csl-entry" role="listitem">
+Prager, Robin A., and Timothy H. Hannan. 1998. <span>“<a href="https://doi.org/10.1111/1467-6451.00082">Do Substantial Horizontal Mergers Generate Significant Price Effects? <span>E</span>vidence from the Banking Industry</a>.”</span> <em>The Journal of Industrial Economics</em> 46 (4): 433–52.
+</div>
+<div id="ref-rambachan2023" class="csl-entry" role="listitem">
+Rambachan, Ashesh, and Jonathan Roth. 2023. <span>“<a href="https://doi.org/10.1093/restud/rdad018">A More Credible Approach to Parallel Trends</a>.”</span> <em>Review of Economic Studies</em> 90 (5): 2555–91.
+</div>
+<div id="ref-ripley1977" class="csl-entry" role="listitem">
+Ripley, B. D. 1977. <span>“<a href="https://doi.org/10.1111/j.2517-6161.1977.tb01615.x">Modelling Spatial Patterns</a>.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 39 (2): 172–92.
+</div>
+<div id="ref-sun2021" class="csl-entry" role="listitem">
+Sun, Liyang, and Sarah Abraham. 2021. <span>“<a href="https://doi.org/10.1016/j.jeconom.2020.09.006">Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects</a>.”</span> <em>Journal of Econometrics</em> 225 (2): 175–99.
+</div>
+<div id="ref-mergerguidelines2023" class="csl-entry" role="listitem">
+U.S. Department of Justice, and Federal Trade Commission. 2023. <span>“Merger Guidelines.”</span> U.S. Department of Justice; Federal Trade Commission.
+</div>
+</div>
+</section>
+<section id="appendix" class="level1 unnumbered">
+<h1 class="unnumbered">Appendix</h1>
+<div class="cell">
+<div id="tbl-reg" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Linear probability models of closing within two years, percentage points (95% intervals). Year effects: the merging banks’ branches, all deals together, with year effects. Vs non-merging banks: adds same-county branches of non-merging banks, with county-by-year effects. Standard errors clustered by buyer parent.
+</figcaption>
+<div aria-describedby="tbl-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">Year effects</th>
+<th style="text-align: right;">Vs non-merging banks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bought bank</td>
+<td style="text-align: right;">6.31 (4.40 to 8.22)</td>
+<td style="text-align: right;">8.75 (6.80 to 10.70)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bought bank x overlap (per 100)</td>
+<td style="text-align: right;">0.44 (-0.08 to 0.95)</td>
+<td style="text-align: right;">2.28 (1.70 to 2.86)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Buyer</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">2.18 (1.08 to 3.28)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Buyer x overlap (per 100)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.88 (1.39 to 2.38)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Branch rows</td>
+<td style="text-align: right;">98,786</td>
+<td style="text-align: right;">431,245</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-designs" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Robustness estimates that bear on the conclusions, and the pre-set rule (points; event-study rows are annual rates averaged over years 0 to 2). T = pre-trend p &gt; 0.10, P = placebo p ≤ 0.05, N = at least 500 mergers, S = positive sign. yes = meets that part, NO = misses it, - = does not apply (counted as met).
+</figcaption>
+<div aria-describedby="tbl-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 7%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Mergers</th>
+<th style="text-align: center;">T</th>
+<th style="text-align: center;">P</th>
+<th style="text-align: center;">N</th>
+<th style="text-align: center;">S</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">All deals together, year effects</td>
+<td style="text-align: right;">6.31</td>
+<td style="text-align: right;">4.40 to 8.22</td>
+<td style="text-align: right;">1250</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">All deals together, vs same-county non-merging banks</td>
+<td style="text-align: right;">8.75</td>
+<td style="text-align: right;">6.80 to 10.70</td>
+<td style="text-align: right;">1251</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same deal</td>
+<td style="text-align: right;">3.46</td>
+<td style="text-align: right;">0.90 to 6.02</td>
+<td style="text-align: right;">1248</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Same deal + distance to partner</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">-0.26 to 4.88</td>
+<td style="text-align: right;">1216</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same deal + county-by-year effects</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">0.43 to 7.37</td>
+<td style="text-align: right;">1244</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Same deal, all controls (county-by-year, bank health, all distances)</td>
+<td style="text-align: right;">3.68</td>
+<td style="text-align: right;">0.35 to 7.01</td>
+<td style="text-align: right;">1209</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same deal, strict sample (no chains)</td>
+<td style="text-align: right;">2.59</td>
+<td style="text-align: right;">-0.24 to 5.41</td>
+<td style="text-align: right;">635</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Same deal, no repeat buyers</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">0.35 to 5.39</td>
+<td style="text-align: right;">762</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Same-deal gap event study (yearly rate, years 0-2)</td>
+<td style="text-align: right;">3.70</td>
+<td style="text-align: right;">2.07 to 5.32</td>
+<td style="text-align: right;">985</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vs banks bought 4+ years later</td>
+<td style="text-align: right;">9.82</td>
+<td style="text-align: right;">8.06 to 11.59</td>
+<td style="text-align: right;">666</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vs banks bought later, event study</td>
+<td style="text-align: right;">5.20</td>
+<td style="text-align: right;">4.23 to 6.18</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vs banks bought later, event study with state-by-year effects</td>
+<td style="text-align: right;">4.44</td>
+<td style="text-align: right;">3.72 to 5.16</td>
+<td style="text-align: right;">775</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vs never-bought banks, event study</td>
+<td style="text-align: right;">4.77</td>
+<td style="text-align: right;">3.73 to 5.80</td>
+<td style="text-align: right;">844</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-checks" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Assumption checks for the logit and county count models.
+</figcaption>
+<div aria-describedby="tbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 53%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Separation / convergence</td>
+<td style="text-align: left;">model converged; fitted probabilities 0.0056 to 0.9137; fewest closures in any baseline year = 34; 324 closures per parameter</td>
+<td style="text-align: left;">no separation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logit / linear probability (no interaction)</td>
+<td style="text-align: left;">Multicollinearity (VIF)</td>
+<td style="text-align: left;">largest VIF = 3.21 (metropolitan-area indicator)</td>
+<td style="text-align: left;">no concern (all VIF &lt; 5)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">County count model</td>
+<td style="text-align: left;">Multicollinearity (VIF)</td>
+<td style="text-align: left;">largest VIF = 4.59 (metropolitan-area indicator)</td>
+<td style="text-align: left;">no concern (all VIF &lt; 5)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Linearity of the link (linear vs flexible form)</td>
+<td style="text-align: left;">likelihood-ratio p &lt; 0.05 for 5 of 5 predictors; largest practical difference 84.14 points of probability</td>
+<td style="text-align: left;">non-linear in places: consider flexible terms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">County negative binomial</td>
+<td style="text-align: left;">Linearity of the link (linear vs flexible form)</td>
+<td style="text-align: left;">likelihood-ratio p &lt; 0.05 for 2 of 3 predictors; largest practical difference 111.67 % of expected closures</td>
+<td style="text-align: left;">non-linear in places: consider flexible terms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Calibration (10 groups) and Hosmer-Lemeshow</td>
+<td style="text-align: left;">largest gap predicted vs observed = 2.64 points; Hosmer-Lemeshow chi2 = 296.2 (8 df), p &lt; 0.0001</td>
+<td style="text-align: left;">miscalibrated in places</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">County negative binomial</td>
+<td style="text-align: left;">Calibration (10 groups)</td>
+<td style="text-align: left;">largest gap predicted vs observed rate = 2.35 points</td>
+<td style="text-align: left;">miscalibrated in places</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Influence: leave one state out</td>
+<td style="text-align: left;">bought-bank odds ratio 2.07 to 2.25; interaction -0.005 to 0.006 (51 refits)</td>
+<td style="text-align: left;">no single state drives the result</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">County negative binomial</td>
+<td style="text-align: left;">Influence: leave one state out</td>
+<td style="text-align: left;">bought bank’s share rate ratio 1.074 to 1.084; overlap rate ratio 1.094 to 1.115</td>
+<td style="text-align: left;">no single state drives the result</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">County negative binomial</td>
+<td style="text-align: left;">Residual spatial dependence (Moran’s I of residuals)</td>
+<td style="text-align: left;">I = 0.195 (p ≤ 0.001) with year effects only; I = 0.067 (p = 0.012) with state effects added</td>
+<td style="text-align: left;">clustering remains after state effects: treat p-values as descriptive</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">County negative binomial</td>
+<td style="text-align: left;">Do the coefficients survive state fixed effects?</td>
+<td style="text-align: left;">overlap (+100 HHI points) rate ratio 1.089 [1.053, 1.127]; population density (+1 log unit) rate ratio 1.047 [1.000, 1.096]; bought bank’s share (+10 points) rate ratio 1.079 [1.067, 1.092]</td>
+<td style="text-align: left;">bought-bank share and overlap stay significant</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Calibration with flexible terms</td>
+<td style="text-align: left;">largest gap = 2.77 points (linear terms: 2.64); Hosmer-Lemeshow chi2 = 228.2 (linear: 296.2)</td>
+<td style="text-align: left;">reported</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Logit (branch level)</td>
+<td style="text-align: left;">Does the headline survive flexible terms?</td>
+<td style="text-align: left;">bought-bank odds ratio 1.71 [1.39, 2.09] with flexible terms vs 2.16 with linear terms</td>
+<td style="text-align: left;">reported</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<!-- portfolio-home-button -->
+<script>
+(function () {
+  if (window.self !== window.top) return;
+  function add() {
+    var nav = document.querySelector('.navbar .navbar-nav');
+    if (nav) {
+      var li = document.createElement('li');
+      li.className = 'nav-item';
+      li.innerHTML = '<a class="nav-link" href="/"><span class="menu-text">&larr; Portfolio Home</span></a>';
+      nav.insertBefore(li, nav.firstChild);
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = '/';
+    a.textContent = '← Home';
+    a.setAttribute('aria-label', 'Back to portfolio home');
+    a.style.cssText = 'position:fixed;top:14px;left:14px;z-index:10000;padding:6px 14px;' +
+      'border-radius:999px;background:#008cba;color:#fff;font:600 14px/1.4 system-ui,sans-serif;' +
+      'text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
+</script>
+</body></html>

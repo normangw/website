@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: _site
+  post-render: ./fix-title.sh
+  resources:
+    - "bank-mergers-gis/**"
+    - "biosimilar-payments/**"
 
 website:
   title: "Norman Wang's Portfolio"
@@ -9,14 +13,26 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: project-folder/
-        text: Steam Competition Project
-      - href: nnproject/report/report.html
-        text: Airfare Neural Networks Project
+      - text: Data Projects
+        menu:
+          - href: project-folder/
+            text: Steam Competition Project
+          - href: nnproject/report/report.html
+            text: Airfare Neural Networks Project
+          - href: airlines-data-viz/
+            text: Airfare Data Visualization Project
+          - href: rocketecon/
+            text: Orbital Launch Market Competition Analysis
+          - href: dsan5100-q4/
+            text: "Data Engineer Pay: US vs Europe"
+          - href: bank-mergers-gis/
+            text: "Bank Mergers & Branch Closures (GIS)"
+          - href: biosimilar-payments/
+            text: "Drug-Maker Payments & Biosimilar Use"
 
 
 format:
   html:
     theme: yeti
-    bibliography: references.bib
+    bibliography: reference.bib
     toc: false
